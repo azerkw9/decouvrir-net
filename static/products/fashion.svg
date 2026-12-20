@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF2F2"/>
+      <stop offset="100%" stop-color="#FFE4E6"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="80" y1="120" x2="320" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F2937"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg)"/>
+  <circle cx="105" cy="80" r="60" fill="#F43F5E" opacity="0.09"/>
+  <ellipse cx="200" cy="236" rx="126" ry="12" fill="#1F2937" opacity="0.12"/>
+  <path d="M88 188l26-74c4-10 15-15 24-9 20 14 42 18 68 8l18-7c8-3 17 0 21 8l20 38c28 8 48 16 54 34 3 10-4 20-15 20H100c-10 0-16-9-12-18z" fill="url(#shoe)"/>
+  <path d="M84 196h234c5 0 9 4 9 9v7c0 6-5 11-11 11H92c-7 0-12-5-12-12v-7c0-4 2-8 4-8z" fill="#FFFFFF"/>
+  <path d="M168 148l24 44M190 140l24 52M212 134l22 58" stroke="#F68B1E" stroke-width="8" stroke-linecap="round"/>
+</svg>

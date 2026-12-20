@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>decouvrir.net — Promotions et Ventes Flash Jumia Maroc</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Écran de chargement -->
+  <div id="app-loading" class="loading-screen">
+    <div class="loading-spinner"></div>
+    <p data-i18n="loading">Chargement de decouvrir.net…</p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PORTAIL D'AUTHENTIFICATION (Accès réservé aux membres)    -->
+  <!-- ========================================================= -->
+  <section id="auth-view" class="auth-view hidden">
+    <div class="auth-layout">
+      <!-- Panneau de présentation -->
+      <div class="auth-showcase">
+        <div class="showcase-top">
+          <div class="showcase-header-bar">
+            <div class="brand-lockup brand-lockup-light">
+              <span class="brand-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="brand-name">decouvrir<span class="brand-tld">.net</span></span>
+              <span class="country-pill" data-i18n="country_pill">🇲🇦 Maroc · DH</span>
+            </div>
+
+            <div class="lang-switch lang-switch-dark" role="group" aria-label="Langue / اللغة">
+              <button type="button" class="lang-btn active" data-set-lang="fr">FR</button>
+              <button type="button" class="lang-btn" data-set-lang="ar">العربية</button>
+            </div>
+          </div>
+
+          <div class="showcase-copy">
+            <span class="eyebrow-badge" data-i18n="eyebrow_badge">⚡ Radar des Bons Plans Maroc — Réservé aux Membres</span>
+            <h1>
+              <span data-i18n="showcase_h1_prefix">Débloquez les meilleures promotions </span><span class="text-accent">Jumia.ma</span><span data-i18n="showcase_h1_suffix"> en un seul endroit.</span>
+            </h1>
+            <p class="showcase-lead" data-i18n="showcase_lead">
+              Suivez chaque jour les ventes flash et les plus fortes réductions sur les smartphones, l'électronique, l'électroménager et la mode au Maroc. Connectez-vous avec votre numéro de téléphone pour accéder au catalogue complet.
+            </p>
+          </div>
+
+          <div class="teaser-metrics" id="teaser-metrics">
+            <div class="teaser-stat">
+              <span class="teaser-value" id="teaser-deals">--</span>
+              <span class="teaser-label" data-i18n="teaser_deals">Promotions actives</span>
+            </div>
+            <div class="teaser-stat">
+              <span class="teaser-value" id="teaser-discount">--%</span>
+              <span class="teaser-label" data-i18n="teaser_discount">Meilleure remise</span>
+            </div>
+            <div class="teaser-stat">
+              <span class="teaser-value" id="teaser-flash">--</span>
+              <span class="teaser-label" data-i18n="teaser_flash">Ventes Flash</span>
+            </div>
+            <div class="teaser-stat">
+              <span class="teaser-value" id="teaser-categories">--</span>
+              <span class="teaser-label" data-i18n="teaser_categories">Catégories</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aperçu verrouillé -->
+        <div class="locked-preview">
+          <div class="locked-overlay">
+            <div class="lock-icon">🔒</div>
+            <div>
+              <strong data-i18n="locked_title">Catalogue des offres verrouillé</strong>
+              <p data-i18n="locked_desc">Créez un compte ou connectez-vous avec votre numéro de téléphone pour afficher les prix, réductions et liens directs Jumia.ma.</p>
+            </div>
+          </div>
+          <div class="preview-cards-blur" aria-hidden="true">
+            <div class="fake-card">
+              <span class="fake-badge">-44%</span>
+              <div class="fake-line lg"></div>
+              <div class="fake-line sm"></div>
+              <div class="fake-price">899 DH</div>
+            </div>
+            <div class="fake-card">
+              <span class="fake-badge">-33%</span>
+              <div class="fake-line lg"></div>
+              <div class="fake-line sm"></div>
+              <div class="fake-price">1 599 DH</div>
+            </div>
+            <div class="fake-card">
+              <span class="fake-badge">-52%</span>
+              <div class="fake-line lg"></div>
+              <div class="fake-line sm"></div>
+              <div class="fake-price">239 DH</div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="showcase-perks">
+          <li><span>✓</span> <em data-i18n="perk_1">Vérification rapide par numéro de téléphone (+212 Maroc et international)</em></li>
+          <li><span>✓</span> <em data-i18n="perk_2">Enregistrez vos promotions favorites et suivez vos économies en DH</em></li>
+          <li><span>✓</span> <em data-i18n="perk_3">Synchronisation en un clic avec les ventes flash Jumia.ma</em></li>
+        </ul>
+      </div>
+
+      <!-- Carte d'authentification -->
+      <div class="auth-panel-wrapper">
+        <div class="auth-card">
+          <div class="auth-card-top-row">
+            <div class="auth-card-header">
+              <h2 id="auth-heading">Créez votre compte gratuit</h2>
+              <p id="auth-subtitle">Utilisez votre numéro de téléphone marocain ou international pour un accès immédiat.</p>
+            </div>
+            <div class="lang-switch lang-switch-mobile" role="group" aria-label="Langue / اللغة">
+              <button type="button" class="lang-btn active" data-set-lang="fr">FR</button>
+              <button type="button" class="lang-btn" data-set-lang="ar">العربية</button>
+            </div>
+          </div>
+
+          <!-- Onglets -->
+          <div class="auth-tabs" id="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-tab="register" role="tab" aria-selected="true" data-i18n="tab_register">
+              Créer un compte
+            </button>
+            <button type="button" class="auth-tab" data-tab="login" role="tab" aria-selected="false" data-i18n="tab_login">
+              Connexion
+            </button>
+          </div>
+
+          <div id="auth-alert" class="alert hidden" role="alert"></div>
+
+          <!-- INSCRIPTION -->
+          <form id="register-form" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="reg-name" data-i18n="label_fullname">Nom complet</label>
+              <input id="reg-name" name="full_name" type="text" data-i18n-placeholder="placeholder_fullname" placeholder="ex : Youssef Benali" autocomplete="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="reg-phone" data-i18n="label_phone">Numéro de téléphone</label>
+              <div class="phone-input-row" dir="ltr">
+                <select id="reg-country" name="country_code" aria-label="Indicatif pays">
+                  <option value="+212" selected>🇲🇦 +212</option>
+                  <option value="+33">🇫🇷 +33</option>
+                  <option value="+34">🇪🇸 +34</option>
+                  <option value="+44">🇬🇧 +44</option>
+                  <option value="+1">🇺🇸 +1</option>
+                </select>
+                <input
+                  id="reg-phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="tel"
+                  data-i18n-placeholder="placeholder_phone"
+                  placeholder="06 12 34 56 78"
+                  autocomplete="tel-national"
+                  required
+                />
+              </div>
+              <small class="field-hint" data-i18n="phone_hint">Numéros marocains : 06/07 XX XX XX XX (formaté automatiquement en +212)</small>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-city" data-i18n="label_city">Ville</label>
+              <select id="reg-city" name="city">
+                <option value="Casablanca">Casablanca</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password" data-i18n="label_password">Mot de passe</label>
+              <div class="password-wrap">
+                <input
+                  id="reg-password"
+                  name="password"
+                  type="password"
+                  data-i18n-placeholder="placeholder_password_new"
+                  placeholder="Minimum 6 caractères"
+                  autocomplete="new-password"
+                  minlength="6"
+                  required
+                />
+                <button type="button" class="toggle-pwd-btn" data-target="reg-password" data-i18n="show_pwd">Afficher</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="reg-submit" data-i18n="btn_register">
+              Créer un compte et vérifier le numéro
+            </button>
+          </form>
+
+          <!-- CONNEXION -->
+          <form id="login-form" class="auth-form hidden" novalidate>
+            <div class="login-mode-switch">
+              <button type="button" class="mode-pill active" data-mode="password" data-i18n="mode_password">Téléphone + Mot de passe</button>
+              <button type="button" class="mode-pill" data-mode="otp" data-i18n="mode_otp">Téléphone + Code SMS</button>
+            </div>
+
+            <div class="form-group">
+              <label for="login-phone" data-i18n="label_phone">Numéro de téléphone</label>
+              <div class="phone-input-row" dir="ltr">
+                <select id="login-country" name="country_code" aria-label="Indicatif pays">
+                  <option value="+212" selected>🇲🇦 +212</option>
+                  <option value="+33">🇫🇷 +33</option>
+                  <option value="+34">🇪🇸 +34</option>
+                  <option value="+44">🇬🇧 +44</option>
+                  <option value="+1">🇺🇸 +1</option>
+                </select>
+                <input
+                  id="login-phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="tel"
+                  data-i18n-placeholder="placeholder_phone"
+                  placeholder="06 12 34 56 78"
+                  autocomplete="tel-national"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group" id="login-password-group">
+              <label for="login-password" data-i18n="label_password">Mot de passe</label>
+              <div class="password-wrap">
+                <input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  data-i18n-placeholder="placeholder_password_cur"
+                  placeholder="Saisissez votre mot de passe"
+                  autocomplete="current-password"
+                />
+                <button type="button" class="toggle-pwd-btn" data-target="login-password" data-i18n="show_pwd">Afficher</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="login-submit" data-i18n="btn_login_pwd">
+              Se connecter aux promotions
+            </button>
+          </form>
+
+          <!-- VÉRIFICATION SMS (OTP) -->
+          <form id="otp-form" class="auth-form hidden" novalidate>
+            <div class="otp-header-box">
+              <span class="otp-badge" data-i18n="otp_badge">📱 Vérification SMS</span>
+              <p>
+                <span data-i18n="otp_prompt_prefix">Saisissez le code à 6 chiffres envoyé au </span>
+                <strong id="otp-phone-display" dir="ltr">+212 6 XX XX XX XX</strong>
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label for="otp-code" data-i18n="label_otp">Code de vérification à 6 chiffres</label>
+              <input
+                id="otp-code"
+                name="code"
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="123456"
+                class="otp-input"
+                dir="ltr"
+                autocomplete="one-time-code"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="otp-submit" data-i18n="btn_verify_otp">
+              Vérifier et débloquer les offres
+            </button>
+
+            <div class="otp-actions">
+              <button type="button" class="btn-link" id="otp-resend-btn" data-i18n="btn_resend_otp">Renvoyer le code SMS</button>
+              <button type="button" class="btn-link" id="otp-back-btn" data-i18n="btn_change_phone">← Modifier le numéro</button>
+            </div>
+          </form>
+
+          <p class="auth-footnote" data-i18n="auth_footnote">
+            Protégé par chiffrement scrypt salé et sessions téléphoniques vérifiées.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION PROMOTIONS (MEMBRES CONNECTÉS)                -->
+  <!-- ========================================================= -->
+  <div id="app-view" class="app-view hidden">
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#" class="brand-lockup" id="brand-home-link">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">decouvrir<span class="brand-tld">.net</span></span>
+        </a>
+
+        <div class="nav-search">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            data-i18n-placeholder="search_placeholder"
+            placeholder="Rechercher Samsung, Air Fryer, JBL…"
+            aria-label="Rechercher des promotions"
+          />
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-btn active" id="nav-all-btn" data-i18n="nav_all">Toutes les offres</button>
+          <button type="button" class="nav-btn" id="nav-saved-btn">
+            ♥ <span data-i18n="nav_saved">Favoris</span> <span class="pill-count" id="saved-count-badge">0</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="open-submit-btn" data-i18n="nav_share">+ Partager une offre</button>
+          <a href="/ldrago" class="btn btn-outline btn-sm hidden" id="nav-admin-link" data-i18n="nav_admin">🛡️ Admin</a>
+
+          <div class="lang-switch" role="group" aria-label="Langue / اللغة">
+            <button type="button" class="lang-btn active" data-set-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-set-lang="ar">العربية</button>
+          </div>
+
+          <button type="button" class="user-menu-btn" id="open-profile-btn" aria-label="Profil du compte">
+            <span class="user-avatar" id="nav-user-avatar">MA</span>
+            <span class="user-meta">
+              <strong id="nav-user-name">Membre</strong>
+              <small id="nav-user-phone" dir="ltr">+212</small>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Bannière Hero -->
+      <section class="hero-banner">
+        <div class="hero-main">
+          <div class="hero-badges">
+            <span class="live-dot-badge"><span class="live-dot"></span> <span data-i18n="hero_badge">Suivi des promotions Jumia.ma</span></span>
+            <span class="sync-status-pill" id="sync-status-pill">Catalogue prêt</span>
+          </div>
+          <h1>
+            <span data-i18n="hero_h1_prefix">Les meilleures promotions du jour sur </span><span class="text-accent">Jumia.ma</span>
+          </h1>
+          <p data-i18n="hero_desc">
+            Réductions vérifiées en Dirhams marocains (DH). Filtrez par ventes flash, catégorie ou pourcentage de remise et sauvegardez vos coups de cœur.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="sync-jumia-btn" data-i18n="btn_sync">
+              ↻ Synchroniser depuis Jumia.ma
+            </button>
+            <div class="countdown-box">
+              <span class="countdown-label" data-i18n="countdown_label">⚡ Actualisation Ventes Flash dans</span>
+              <strong id="flash-countdown" class="countdown-timer" dir="ltr">04:29:59</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats-grid">
+          <div class="stat-card">
+            <span class="stat-label" data-i18n="stat_active_deals">Offres actives</span>
+            <strong class="stat-value" id="stat-total-deals">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" data-i18n="stat_avg_discount">Remise moyenne</span>
+            <strong class="stat-value accent" id="stat-avg-discount" dir="ltr">0%</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" data-i18n="stat_max_discount">Remise maximale</span>
+            <strong class="stat-value danger" id="stat-max-discount" dir="ltr">0%</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" data-i18n="stat_fav_savings">Économies favoris</span>
+            <strong class="stat-value success" id="stat-fav-savings">0 DH</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catégories -->
+      <section class="category-bar" id="category-bar" aria-label="Catégories de produits"></section>
+
+      <!-- Barre de filtres & tri -->
+      <section class="filter-toolbar">
+        <div class="filter-group">
+          <button type="button" class="filter-chip" id="filter-flash-btn" data-i18n="filter_flash">⚡ Ventes Flash</button>
+          <button type="button" class="filter-chip" id="filter-express-btn" data-i18n="filter_express">🚀 Jumia Express</button>
+
+          <select id="filter-discount" class="filter-select" aria-label="Remise minimale">
+            <option value="0" data-i18n="discount_any">Toutes les remises</option>
+            <option value="25" data-i18n="discount_25">25% ou plus</option>
+            <option value="35" data-i18n="discount_35">35% ou plus</option>
+            <option value="40" data-i18n="discount_40">40% ou plus</option>
+            <option value="50" data-i18n="discount_50">50% ou plus</option>
+          </select>
+
+          <div class="price-filter-inputs">
+            <input id="filter-min-price" type="number" min="0" step="50" data-i18n-placeholder="placeholder_min_price" placeholder="Min DH" aria-label="Prix minimum" />
+            <span>–</span>
+            <input id="filter-max-price" type="number" min="0" step="50" data-i18n-placeholder="placeholder_max_price" placeholder="Max DH" aria-label="Prix maximum" />
+          </div>
+
+          <button type="button" class="btn-link hidden" id="reset-filters-btn" data-i18n="btn_reset_filters">Réinitialiser</button>
+        </div>
+
+        <div class="sort-group">
+          <span class="results-count" id="results-count">0 promotions</span>
+          <select id="sort-select" class="filter-select" aria-label="Trier les produits">
+            <option value="discount_desc" data-i18n="sort_discount">Plus grande remise (%)</option>
+            <option value="flash_first" data-i18n="sort_flash">Ventes Flash d'abord</option>
+            <option value="price_asc" data-i18n="sort_price_asc">Prix croissant</option>
+            <option value="price_desc" data-i18n="sort_price_desc">Prix décroissant</option>
+            <option value="rating_desc" data-i18n="sort_rating">Mieux notés</option>
+            <option value="newest" data-i18n="sort_newest">Récemment ajoutés</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Grille produits -->
+      <section id="products-grid" class="products-grid" aria-live="polite"></section>
+
+      <!-- État vide -->
+      <section id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <h3 id="empty-title">Aucune promotion ne correspond à vos filtres</h3>
+        <p id="empty-desc">Essayez de modifier votre recherche, la fourchette de prix ou la remise minimale.</p>
+        <button type="button" class="btn btn-primary" id="empty-reset-btn">Réinitialiser les filtres</button>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <span><span data-i18n="footer_left">decouvrir.net — Agrégateur indépendant des promotions sur </span><strong>jumia.ma</strong></span>
+        <span><span data-i18n="footer_right">Connecté en tant que </span><strong id="footer-phone">+212</strong></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALE DÉTAIL PRODUIT                                     -->
+  <!-- ========================================================= -->
+  <div id="product-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-prod-title">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" data-close-modal="product-modal" aria-label="Fermer">✕</button>
+      <div class="product-detail-layout">
+        <div class="detail-media">
+          <img id="modal-prod-img" src="" alt="" />
+          <div class="detail-badges" id="modal-prod-badges"></div>
+        </div>
+        <div class="detail-info">
+          <div class="detail-meta-top">
+            <span class="brand-chip" id="modal-prod-brand"></span>
+            <span class="category-chip" id="modal-prod-category"></span>
+          </div>
+          <h2 id="modal-prod-title"></h2>
+          <div class="detail-rating" id="modal-prod-rating"></div>
+
+          <div class="detail-price-box">
+            <div class="detail-price-main">
+              <span class="detail-promo-price" id="modal-prod-price"></span>
+              <span class="detail-old-price" id="modal-prod-old-price"></span>
+            </div>
+            <span class="savings-pill" id="modal-prod-savings"></span>
+          </div>
+
+          <p class="detail-desc" id="modal-prod-desc"></p>
+          <ul class="detail-highlights" id="modal-prod-highlights"></ul>
+
+          <div class="detail-actions">
+            <a id="modal-prod-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="modal_view_jumia">
+              Voir l'offre sur Jumia.ma ↗
+            </a>
+            <button type="button" id="modal-prod-fav" class="btn btn-outline">
+              ♡ Ajouter aux favoris
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALE PARTAGER UNE PROMOTION                             -->
+  <!-- ========================================================= -->
+  <div id="submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="submit-modal" aria-label="Fermer">✕</button>
+      <h2 id="submit-modal-title" data-i18n="submit_title">Partager une promotion Jumia.ma</h2>
+      <p class="modal-subtitle" data-i18n="submit_subtitle">Vous avez repéré une belle remise sur jumia.ma ? Partagez-la avec la communauté.</p>
+
+      <div id="submit-alert" class="alert hidden" role="alert"></div>
+
+      <form id="submit-deal-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="deal-title" data-i18n="label_deal_title">Titre du produit</label>
+          <input id="deal-title" type="text" data-i18n-placeholder="placeholder_deal_title" placeholder="ex : Samsung Galaxy Buds FE - Graphite" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="deal-brand" data-i18n="label_deal_brand">Marque</label>
+            <input id="deal-brand" type="text" data-i18n-placeholder="placeholder_deal_brand" placeholder="ex : Samsung" required />
+          </div>
+          <div class="form-group">
+            <label for="deal-category" data-i18n="label_deal_category">Catégorie</label>
+            <select id="deal-category">
+              <option value="Smartphones &amp; Tablettes">Smartphones &amp; Tablettes</option>
+              <option value="Électronique &amp; Audio">Électronique &amp; Audio</option>
+              <option value="Informatique">Informatique</option>
+              <option value="Maison &amp; Électroménager">Maison &amp; Électroménager</option>
+              <option value="Jeux Vidéo">Jeux Vidéo</option>
+              <option value="Mode">Mode</option>
+              <option value="Beauté &amp; Santé">Beauté &amp; Santé</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="deal-promo-price" data-i18n="label_deal_promo">Prix promo (DH)</label>
+            <input id="deal-promo-price" type="number" min="1" step="1" placeholder="599" required />
+          </div>
+          <div class="form-group">
+            <label for="deal-orig-price" data-i18n="label_deal_orig">Prix initial (DH)</label>
+            <input id="deal-orig-price" type="number" min="2" step="1" placeholder="999" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="deal-url" data-i18n="label_deal_url">Lien Jumia.ma (optionnel)</label>
+          <input id="deal-url" type="url" dir="ltr" placeholder="https://www.jumia.ma/..." />
+        </div>
+
+        <div class="form-group">
+          <label for="deal-desc" data-i18n="label_deal_desc">Remarques (optionnel)</label>
+          <textarea id="deal-desc" rows="2" data-i18n-placeholder="placeholder_deal_desc" placeholder="Pourquoi cette offre vaut-elle le coup ?"></textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="deal-flash" type="checkbox" />
+          <span data-i18n="label_deal_flash">Marquer comme ⚡ Vente Flash</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="btn_publish_deal">Publier la promotion</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALE PROFIL & DÉCONNEXION                               -->
+  <!-- ========================================================= -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="profile-modal" aria-label="Fermer">✕</button>
+      <div class="profile-header">
+        <div class="profile-avatar-lg" id="profile-avatar-lg">MA</div>
+        <div>
+          <h2 id="profile-modal-title" data-i18n="profile_title">Votre compte</h2>
+          <p class="verified-phone-line">
+            <span class="verified-badge" data-i18n="profile_verified">✓ Vérifié</span>
+            <strong id="profile-phone-display" dir="ltr">+212</strong>
+          </p>
+        </div>
+      </div>
+
+      <div id="profile-alert" class="alert hidden" role="alert"></div>
+
+      <form id="profile-form" class="auth-form">
+        <div class="form-group">
+          <label for="profile-name" data-i18n="label_fullname">Nom complet</label>
+          <input id="profile-name" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="profile-city" data-i18n="label_city">Ville</label>
+          <select id="profile-city"></select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="btn_save_profile">Enregistrer les modifications</button>
+      </form>
+
+      <div class="profile-footer">
+        <button type="button" class="btn btn-danger-outline btn-full" id="logout-btn" data-i18n="btn_logout">
+          Se déconnecter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

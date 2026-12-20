@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+    <linearGradient id="pad" x1="90" y1="90" x2="310" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg)"/>
+  <circle cx="315" cy="70" r="65" fill="#7C3AED" opacity="0.1"/>
+  <ellipse cx="200" cy="246" rx="108" ry="12" fill="#1E1B4B" opacity="0.12"/>
+  <path d="M126 112h148c22 0 40 16 44 38l10 56c3 18-10 34-28 34-12 0-22-7-28-18l-14-26H142l-14 26c-6 11-16 18-28 18-18 0-31-16-28-34l10-56c4-22 22-38 44-38z" fill="url(#pad)"/>
+  <rect x="128" y="138" width="12" height="36" rx="4" fill="#F8FAFC"/>
+  <rect x="116" y="150" width="36" height="12" rx="4" fill="#F8FAFC"/>
+  <circle cx="264" cy="144" r="8" fill="#F68B1E"/>
+  <circle cx="282" cy="160" r="8" fill="#38BDF8"/>
+  <circle cx="264" cy="176" r="8" fill="#34D399"/>
+  <circle cx="246" cy="160" r="8" fill="#F472B6"/>
+  <circle cx="176" cy="182" r="14" fill="#4338CA" stroke="#A5B4FC" stroke-width="3"/>
+  <circle cx="224" cy="182" r="14" fill="#4338CA" stroke="#A5B4FC" stroke-width="3"/>
+</svg>

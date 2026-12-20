@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>decouvrir.net — Administration des utilisateurs</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Écran de chargement -->
+  <div id="admin-loading" class="loading-screen">
+    <div class="loading-spinner"></div>
+    <p data-i18n="loading">Chargement de l'espace administration…</p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CONNEXION ADMIN                                           -->
+  <!-- ========================================================= -->
+  <section id="admin-auth-view" class="admin-auth-view hidden">
+    <div class="admin-auth-card">
+      <div class="admin-auth-top">
+        <a href="/" class="brand-lockup">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">decouvrir<span class="brand-tld">.net</span></span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Langue / اللغة">
+          <button type="button" class="lang-btn active" data-set-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-set-lang="ar">العربية</button>
+        </div>
+      </div>
+
+      <span class="admin-role-pill" data-i18n="admin_badge">🛡️ Espace Administration</span>
+      <h1 data-i18n="login_title">Connexion Administrateur</h1>
+      <p class="admin-auth-sub" data-i18n="login_sub">Connectez-vous avec un compte administrateur pour consulter et gérer les utilisateurs inscrits.</p>
+
+      <div id="admin-auth-alert" class="alert hidden" role="alert"></div>
+
+      <form id="admin-login-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="admin-phone" data-i18n="label_phone">Numéro de téléphone</label>
+          <div class="phone-input-row" dir="ltr">
+            <select id="admin-country" aria-label="Indicatif pays">
+              <option value="+212" selected>🇲🇦 +212</option>
+              <option value="+33">🇫🇷 +33</option>
+              <option value="+34">🇪🇸 +34</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+1">🇺🇸 +1</option>
+            </select>
+            <input id="admin-phone" type="tel" inputmode="tel" placeholder="06 00 00 00 00" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="admin-password" data-i18n="label_password">Mot de passe</label>
+          <div class="password-wrap">
+            <input id="admin-password" type="password" data-i18n-placeholder="placeholder_password" placeholder="Saisissez le mot de passe" required />
+            <button type="button" class="toggle-pwd-btn" id="admin-toggle-pwd" data-i18n="show_pwd">Afficher</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="admin-login-btn" data-i18n="btn_admin_login">
+          Accéder au tableau de bord
+        </button>
+      </form>
+
+      <div class="admin-auth-footer">
+        <a href="/" class="btn-link" data-i18n="back_site">← Retour au site decouvrir.net</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TABLEAU DE BORD ADMIN                                     -->
+  <!-- ========================================================= -->
+  <div id="admin-app-view" class="app-view hidden">
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <div class="admin-nav-left">
+          <a href="/" class="brand-lockup">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="brand-name">decouvrir<span class="brand-tld">.net</span></span>
+          </a>
+          <span class="admin-role-pill" data-i18n="admin_short">Admin</span>
+        </div>
+
+        <div class="nav-actions">
+          <a href="/" class="btn btn-outline btn-sm" data-i18n="back_site_short">← Retour au site</a>
+
+          <div class="lang-switch" role="group" aria-label="Langue / اللغة">
+            <button type="button" class="lang-btn active" data-set-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-set-lang="ar">العربية</button>
+          </div>
+
+          <button type="button" class="btn btn-danger-outline btn-sm" id="admin-logout-btn" data-i18n="btn_logout">
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- En-tête -->
+      <section class="admin-header-band">
+        <div>
+          <h1 data-i18n="page_heading">Gestion des utilisateurs</h1>
+          <p data-i18n="page_desc">Consultez la liste complète des comptes créés par numéro de téléphone, leur statut de vérification et leur activité.</p>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="export-csv-btn" data-i18n="btn_export">⬇ Exporter CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="refresh-users-btn" data-i18n="btn_refresh">↻ Actualiser</button>
+        </div>
+      </section>
+
+      <!-- Cartes KPI -->
+      <section class="admin-kpi-grid">
+        <div class="admin-kpi-card">
+          <span class="kpi-label" data-i18n="kpi_total">Utilisateurs inscrits</span>
+          <strong class="kpi-value" id="kpi-total">0</strong>
+        </div>
+        <div class="admin-kpi-card">
+          <span class="kpi-label" data-i18n="kpi_verified">Comptes vérifiés</span>
+          <strong class="kpi-value success" id="kpi-verified">0</strong>
+        </div>
+        <div class="admin-kpi-card">
+          <span class="kpi-label" data-i18n="kpi_unverified">En attente SMS</span>
+          <strong class="kpi-value accent" id="kpi-unverified">0</strong>
+        </div>
+        <div class="admin-kpi-card">
+          <span class="kpi-label" data-i18n="kpi_sessions">Sessions actives</span>
+          <strong class="kpi-value" id="kpi-sessions">0</strong>
+        </div>
+      </section>
+
+      <!-- Filtres & Recherche -->
+      <section class="filter-toolbar">
+        <div class="filter-group" style="flex:1;">
+          <input
+            id="admin-search"
+            type="search"
+            class="admin-search-input"
+            data-i18n-placeholder="search_users_placeholder"
+            placeholder="Rechercher par nom, numéro de téléphone ou ville…"
+          />
+
+          <div class="admin-status-tabs" id="status-tabs">
+            <button type="button" class="filter-chip active" data-status="all" data-i18n="status_all">Tous</button>
+            <button type="button" class="filter-chip" data-status="verified" data-i18n="status_verified">Vérifiés</button>
+            <button type="button" class="filter-chip" data-status="unverified" data-i18n="status_unverified">En attente</button>
+            <button type="button" class="filter-chip" data-status="admin" data-i18n="status_admin">Admins</button>
+          </div>
+        </div>
+        <div class="sort-group">
+          <span class="results-count" id="users-count-label">0 utilisateurs</span>
+        </div>
+      </section>
+
+      <!-- Tableau des utilisateurs -->
+      <section class="admin-table-card">
+        <div class="table-responsive">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="col_user">Utilisateur</th>
+                <th data-i18n="col_phone">Téléphone</th>
+                <th data-i18n="col_password">Mot de passe</th>
+                <th data-i18n="col_city">Ville</th>
+                <th data-i18n="col_status">Statut</th>
+                <th data-i18n="col_favorites">Favoris</th>
+                <th data-i18n="col_created">Inscrit le</th>
+                <th data-i18n="col_last_login">Dernière connexion</th>
+                <th data-i18n="col_actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+        <div id="users-empty" class="empty-state hidden" style="border:none;border-radius:0;">
+          <div class="empty-icon">👥</div>
+          <h3 data-i18n="empty_users_title">Aucun utilisateur trouvé</h3>
+          <p data-i18n="empty_users_desc">Modifiez votre recherche ou vos filtres pour afficher d'autres comptes.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
